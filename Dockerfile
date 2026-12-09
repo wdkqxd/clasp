@@ -16,7 +16,7 @@ COPY backend/ ./
 COPY --from=frontend /app/frontend/build /app/frontend/build
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /app/clasp ./cmd/clasp
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates
 WORKDIR /app
 COPY --from=builder /app/clasp .
